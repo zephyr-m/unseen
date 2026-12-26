@@ -117,7 +117,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--ink)}
 </style>
 <section class="get" id="get"><h2>Три способа получить</h2><p class="big">Выбирай, сколько хочешь сделать сам.</p><div class="cards">
 <article class="card main"><h3>Готовая</h3><div class="price">в&nbsp;коробке</div><p>Открыл, взял в&nbsp;руку. Больше ничего делать не&nbsp;нужно.</p><ul><li>Собрана и&nbsp;проверена</li><li>Один цвет: серый, как камень</li><li>Шнурок из&nbsp;светлой кожи, 40&nbsp;см, в&nbsp;комплекте</li><li>Цену назовём к&nbsp;предзаказу</li></ul><a class="btn" href="#wait" data-w="Готовая">Хочу готовую</a></article>
-<article class="card"><h3>Набор</h3><div class="price">собрать</div><p>Половинки корпуса и&nbsp;металл внутри. Защёлкиваешь сам, один раз.</p><ul><li>Все детали в&nbsp;одном пакете</li><li>Одноразовый силикон, чтобы сердце не&nbsp;стучало</li><li>Инструкция с&nbsp;картинками</li></ul><a class="btn line" href="#wait" data-w="Набор">Соберу сам</a></article>
+<article class="card"><h3>Набор</h3><div class="price">собрать</div><p>Половинки корпуса и&nbsp;металл внутри. Защёлкиваешь сам, один раз.</p><ul><li>Все детали в&nbsp;одном пакете</li><li>Силиконовые прокладки, чтобы сердце не&nbsp;стучало</li><li>Инструкция с&nbsp;картинками</li></ul><a class="btn line" href="#wait" data-w="Набор">Соберу сам</a></article>
 <article class="card"><h3>Файлы</h3><div class="price">$0</div><p>Есть принтер и&nbsp;руки? Она твоя.</p><ul><li>Модели корпуса и&nbsp;вставки</li><li>Список материалов</li></ul><a class="btn line" href="#wait" data-w="Файлы">Дайте файлы</a></article>
 </div></section>
 
@@ -128,7 +128,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--ink)}
 </style>
 <section class="light kit"><h2>Что в&nbsp;коробке</h2><div class="pics2">
 <figure><canvas data-k="0" role="img" aria-label="Готовая: камень со шнурком из светлой кожи, продетым в отверстие"></canvas><figcaption>Готовая: камень и&nbsp;шнурок из&nbsp;светлой кожи, 40&nbsp;см</figcaption></figure>
-<figure><canvas data-k="1" role="img" aria-label="Набор: две половинки корпуса, стальное сердце, шнурок и одноразовый тюбик силикона"></canvas><figcaption>Набор: две половинки корпуса, стальное сердце, шнурок и&nbsp;одноразовый силикон</figcaption></figure></div></section>
+<figure><canvas data-k="1" role="img" aria-label="Набор: две половинки корпуса, стальное сердце, шнурок и силиконовые прокладки"></canvas><figcaption>Набор: две половинки корпуса, стальное сердце, шнурок и&nbsp;силиконовые прокладки</figcaption></figure></div></section>
 
 <style>
 .steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,1fr);margin:clamp(34px,4vw,56px) 0 clamp(40px,5vw,72px)}
@@ -215,18 +215,17 @@ document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{window.cur=+b.da
  const put=(g,m,x,flip)=>{const o=new T.Mesh(g,m);o.position.x=x;if(flip)o.rotation.y=Math.PI;return o};
  const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)},lay=-.79;
  /* готовая: шнурок продет в отверстие и лежит петлёй */
- const A=new T.Group(),sx=5.3,sy=-.3,ox=sx+hx,oy=sy+hy,L=13.2,a=4.4,u=[-.97,-.24],n=[-.24,.97],lp=[[ox,oy,lay],[ox,oy,0],[ox,oy,.6]];
+ const A=new T.Group(),sx=6,sy=-.3,ox=sx+hx,oy=sy+hy,L=13.2,a=4.4,u=[-.97,-.24],n=[-.24,.97],lp=[[ox,oy,lay],[ox,oy,0],[ox,oy,.6]];
  for(let i=2;i<=118;i++){const t=i/120*2*Math.PI,s=L*(1-Math.cos(t))/2,w=a*Math.sin(t)*Math.sin(t/2);lp.push([ox+u[0]*s+n[0]*w,oy+u[1]*s+n[1]*w,t<Math.PI?.78-(.78-lay)*sm(.4,2.2,s):lay])}
  lp.push([ox,oy,lay]);const kn=new T.Mesh(new T.SphereGeometry(.21,20,14),hide);kn.position.set(ox+u[0]*L,oy+u[1]*L,lay+.05);kn.scale.set(1.25,1,1);
  A.add(put(geo,mat,sx),blob(sx,sy,7.4,8.4),tube(lp),kn);A.children[0].position.y=sy;
  /* набор: половинки изнутри, стальное сердце, шнурок кольцом */
- const B=new T.Group(),co=[];for(let i=0;i<=140;i++){const t=i/140*7*Math.PI,r=1.2+.9*i/140;co.push([7.7+r*Math.cos(t),1.9+r*Math.sin(t),lay+.02*i/140])}
- /* одноразовый тюбик силикона */
- const wh=new T.MeshStandardMaterial({color:'#f4f2ee',roughness:.55}),tb=new T.Group(),pc=(g,x,m=wh)=>{const o=new T.Mesh(g,m);o.rotation.z=Math.PI/2;o.position.x=x;tb.add(o)};
- pc(new T.CylinderGeometry(.36,.36,2.4,28),0);pc(new T.CylinderGeometry(.36,.05,.5,28),-1.45);{const o=new T.Mesh(new T.BoxGeometry(.3,.86,.1),wh);o.position.x=-1.8;tb.add(o)}pc(new T.CylinderGeometry(.13,.36,.3,28),1.35);pc(new T.CylinderGeometry(.17,.17,.55,20),1.75,plain);tb.position.set(7.7,-3,lay+.3);
- B.add(put(part('back'),plain,-7.8),blob(-7.8,0,7.2,8.2),put(part('front'),plain,-2.3,1),blob(-2.3,0,7.2,8.2),put(part('core'),steel,2.9),blob(2.9,0,6.2,7.2),tube(co),blob(7.7,1.9,5.6,5.6),tb,blob(7.7,-3,5.2,1.9));
+ const B=new T.Group(),co=[];for(let i=0;i<=140;i++){const t=i/140*7*Math.PI,r=1.2+.9*i/140;co.push([10.4+r*Math.cos(t),r*Math.sin(t),lay+.02*i/140])}
+ /* силиконовые прокладки: по контуру сердца, полмиллиметра */
+ const sil=new T.MeshPhysicalMaterial({color:'#f5f3ee',roughness:.6,transparent:true,opacity:.93}),cg=part('core'),pad=(x,y,z)=>{const o=new T.Mesh(cg,sil);o.scale.z=.06;o.position.set(x,y,z);return o};
+ B.add(put(part('back'),plain,-10.3),blob(-10.3,0,7.2,8.2),put(part('front'),plain,-5,1),blob(-5,0,7.2,8.2),put(cg,steel,.1),blob(.1,0,6.2,7.2),pad(4.9,.35,lay),pad(5.9,-.35,lay+.12),blob(5.4,0,7,7.6),tube(co),blob(10.4,0,5.6,5.6));
  const K=new T.Group();K.add(A,B);K.visible=false;S.add(K);
- const w=22,h=9.9,px=64,o=new T.OrthographicCamera(-w/2,w/2,h/2,-h/2,.1,50);o.position.set(0,0,20);const pr=R.getPixelRatio();R.setPixelRatio(1);R.setSize(w*px,h*px,false);G.visible=sh.visible=false;K.visible=true;
+ const w=26.4,h=11.88,px=53,o=new T.OrthographicCamera(-w/2,w/2,h/2,-h/2,.1,50);o.position.set(0,0,20);const pr=R.getPixelRatio();R.setPixelRatio(1);R.setSize(w*px,h*px,false);G.visible=sh.visible=false;K.visible=true;
  document.querySelectorAll('canvas[data-k]').forEach(cv=>{A.visible=cv.dataset.k=='0';B.visible=!A.visible;R.render(S,o);cv.width=w*px;cv.height=h*px;cv.getContext('2d').drawImage(stage,0,0)});
  K.visible=false;G.visible=sh.visible=true;R.setPixelRatio(pr);R.setSize(W,H,false);paint();
 }catch(e){console.error(e);document.querySelector('.kit')?.remove()}})();
