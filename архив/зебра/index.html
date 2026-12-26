@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unseen: зебра</title>
+<meta name="claude:search" content="Проверка гладкости камешка Unseen полосами зебры. Объёмную модель крутят пальцем, полосы отражения показывают, где поверхность ломается или меняет кривизну. Есть ползунок числа полос и переключатель обычного вида. Инструмент дизайнера, светлый фон.">
+<style>
+:root{color-scheme:light;--bg:#e7e2db;--ink:#1d1b18;--soft:#5d574f}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.45 system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.bar{position:fixed;left:16px;right:16px;bottom:16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;background:#f3efe9;border-radius:20px;padding:12px 18px}
+.bar label{display:flex;align-items:center;gap:10px;min-height:44px}
+input[type=range]{width:min(46vw,260px);height:44px;accent-color:var(--ink)}
+button{font:inherit;min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:#f3efe9}
+.tip{position:fixed;left:16px;right:16px;top:14px;color:var(--soft);font-size:15px;max-width:34em}
+#err{position:fixed;inset:0;display:none;place-items:center;padding:24px;text-align:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+</head><body>
+<canvas id="c" role="img" aria-label="Камешек Unseen в полосах зебры. Крути пальцем"></canvas>
+<p class="tip">Крути камень. Полосы должны течь плавно: излом полосы значит ребро, резкий изгиб полосы значит скачок кривизны.</p>
+<div class="bar">
+<label>Полос <input id="n" type="range" min="4" max="40" step="1" value="16" aria-label="Число полос"></label>
+<button id="z" type="button" aria-pressed="true">Зебра</button>
+<button id="h" type="button">К отверстию</button>
+</div>
+<p id="err">Объёмная графика здесь не запустилась. Открой страницу в обычном браузере.</p>
+<script type="module">
+import * as T from 'three';import{toCreasedNormals}from'three/addons/utils/BufferGeometryUtils.js';
+const $=s=>document.querySelector(s);
+try{
+const J=await(await fetch('unseen-mesh.json')).json(),raw=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0)).buffer;
+const q=new Int16Array(raw(J.pos)),pos=new Float32Array(q.length);for(let i=0;i<q.length;i++)pos[i]=q[i]/J.scale;
+const g0=new T.BufferGeometry();g0.setAttribute('position',new T.BufferAttribute(pos,3));g0.setIndex(new T.BufferAttribute(new Uint16Array(raw(J.idx)),1));
+const geo=toCreasedNormals(g0,.5);
+/* зебра: полосы по направлению отражённого взгляда, как в автодизайне */
+const mat=new T.ShaderMaterial({uniforms:{n:{value:16},on:{value:1}},
+ vertexShader:`varying vec3 vN,vV;void main(){vec4 p=modelViewMatrix*vec4(position,1.);vN=normalize(normalMatrix*normal);vV=normalize(-p.xyz);gl_Position=projectionMatrix*p;}`,
+ fragmentShader:`varying vec3 vN,vV;uniform float n,on;void main(){vec3 N=normalize(vN),r=reflect(-normalize(vV),N);
+ float a=atan(r.y,r.x)/3.14159265*n,f=abs(fract(a)-.5),w=fwidth(a)*.75,s=smoothstep(.25-w,.25+w,f);
+ float l=.35+.65*max(dot(N,normalize(vec3(-.4,.6,.7))),0.);vec3 plain=vec3(.63,.62,.59)*l;
+ gl_FragColor=vec4(mix(plain,mix(vec3(.08),vec3(.96),s),on),1.);}`});
+const cv=$('#c'),R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true}),S=new T.Scene(),G=new T.Group(),cam=new T.PerspectiveCamera(24,1,.1,100);
+G.add(new T.Mesh(geo,mat));S.add(G);
+let ry=-.4,rx=.1,d=19,tx=0,ty=0,drag=null,dirty=1;
+const size=()=>{const W=innerWidth,H=innerHeight;R.setPixelRatio(Math.min(2,devicePixelRatio));R.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();dirty=1};
+const paint=()=>{G.rotation.set(rx,ry,0);const k=Math.max(1,.62/cam.aspect);cam.position.set(tx,ty,d*k);cam.lookAt(tx,ty,0);R.render(S,cam);dirty=0};
+size();addEventListener('resize',size);
+cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!drag)return;ry+=(e.clientX-drag[0])*.008;rx=Math.max(-1.4,Math.min(1.4,rx+(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];dirty=1};
+cv.onpointerup=cv.onpointercancel=()=>drag=null;
+cv.onwheel=e=>{e.preventDefault();d=Math.max(5,Math.min(30,d*(1+e.deltaY*.001)));dirty=1};
+$('#n').oninput=e=>{mat.uniforms.n.value=+e.target.value;dirty=1};
+$('#z').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!='true';e.target.setAttribute('aria-pressed',on);mat.uniforms.on.value=on?1:0;dirty=1};
+let near=false;$('#h').onclick=e=>{near=!near;e.target.textContent=near?'Весь камень':'К отверстию';if(near){ry=-.3;rx=.15;d=7;tx=-1.0;ty=1.7}else{d=19;tx=ty=0}dirty=1};
+const loop=()=>{if(dirty)paint();requestAnimationFrame(loop)};loop();
+}catch(e){console.error(e);$('#c').remove();document.querySelector('.bar').remove();$('#err').style.display='grid'}
+</script></body></html>
