@@ -1,0 +1,15 @@
+{"title": "Try it", "show": "world", "format": "4.159", "physics": 8, "result": "simulated", "place": "desk",
+ "design": {"at": [0, "30 mm", "back.thick / 2 + 1 mm"], "turn": ["90 deg", 0, "20 deg"]},
+ "props": {"keys": {"model": "keys", "at": ["130 mm", "30 mm", 0], "turn": [0, 0, "30 deg"]}, "mug": {"model": "mug", "at": ["-170 mm", "110 mm", 0]}, "phone": {"model": "phone", "at": ["20 mm", "170 mm", 0], "turn": [0, 0, "-15 deg"]}},
+ "grips": {"design": {"kind": "claw", "at": [0, 0, "30 mm"], "from": [0, 1, 0], "thumb": [1, 0, 0]}},
+ "camera": {"from": ["75 deg", "10 deg"], "at": [0, "20 mm", "40 mm"], "span": "340 mm"},
+ "scenes": [
+  {"title": "Pick it up", "duration": "7 s", "expect": ["design on floor"], "inputs": [],
+   "readouts": [{"name": "Weight", "text": "{all.mass as mass}"}],
+   "steps": [{"t": "0.5 s", "for": "1.5 s", "carry": "design", "to": [0, "10 mm", "70 mm"], "turn": [0, 0, "200 deg"], "hold": "2.5 s", "button": "Pick it up"},
+    {"t": "4.5 s", "for": "1.5 s", "carry": "design", "to": [0, "30 mm", "back.thick / 2 + 2 mm"], "turn": ["90 deg", 0, "20 deg"]}]},
+  {"title": "Drop it", "duration": "2 s", "expect": ["design on floor"], "inputs": [],
+   "camera": {"from": ["-20 deg", "8 deg"], "at": [0, "20 mm", "130 mm"], "span": "520 mm"},
+   "design": {"at": [0, "30 mm", "h"], "turn": ["90 deg", 0, "20 deg"]},
+   "sliders": [{"name": "Height", "id": "h", "range": ["5 cm", "25 cm"], "value": "15 cm", "step": "5 cm", "shownAs": "length (cm)", "at": ["design", 0, 0, 0]}],
+   "steps": [{"t": 0, "button": "Drop it", "restarts": true}]}]}

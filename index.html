@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unseen</title>
+<meta name="claude:search" content="Продающая страница Unseen, гладкого тактильного камешка для руки и кармана. Объёмную модель можно крутить, есть показ в настоящую величину, три стороны с размерами, четыре вида камня, три способа получить и лист ожидания. Светлая каменная палитра, крупные заголовки.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#dcd6ce;--bg2:#e7e2db;--white:#f3efe9;--ink:#1d1b18;--soft:#5d574f;--line:#b9b1a6;--cy:#0b7f92;--pad:clamp(20px,5vw,76px);--r:28px}
+*{box-sizing:border-box;margin:0;min-width:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:300 17px/1.55 Geologica,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:500;letter-spacing:-.04em;line-height:1.03;text-wrap:balance}h1{font-size:clamp(44px,6.2vw,104px)}h2{font-size:clamp(34px,4.8vw,72px)}h3{font-size:clamp(24px,2.3vw,34px)}
+p{text-wrap:pretty}a{color:inherit}img{display:block;width:100%;height:auto}button,input{font:inherit;color:inherit}
+.big{font-size:clamp(18px,1.6vw,23px);line-height:1.42;max-width:30em}.note{font-size:15px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:28px;background:var(--ink);color:var(--white);text-decoration:none;border:0;cursor:pointer;font-weight:400;transition:transform .15s,background .15s}
+.btn:hover{background:#3a352f}.btn:active{transform:scale(.97)}.btn.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.btn.line:hover{background:var(--ink);color:var(--white)}
+:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+section{padding:clamp(72px,9vw,150px) var(--pad)}.light{background:var(--bg2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<script>
+/* Данные камешка: их читает объёмная модель ниже */
+window.P={name:'Unseen',picture:'hero.jpg',mm:{w:50,h:60,t:18},
+ colors:[{n:'Серый',c:'#a19d97'}],start:0,
+ mail:'hello@it-atelier.vision'};
+</script>
+</head><body>
+
+<style>
+.hero{position:relative;height:100svh;min-height:640px;max-height:1100px;overflow:hidden;padding:0;background:radial-gradient(90% 70% at 62% 42%,#ebe6df,var(--bg) 75%)}
+#stage{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}#stage:active{cursor:grabbing}
+.fall{position:absolute;right:0;bottom:0;height:78%;width:auto;mix-blend-mode:multiply}
+nav{position:relative;z-index:2;display:flex;align-items:center;gap:clamp(16px,2.6vw,40px);padding:22px var(--pad);pointer-events:none}nav>*{pointer-events:auto}
+nav b{font-weight:500;font-size:21px;letter-spacing:-.03em;margin-right:auto}nav a{text-decoration:none;min-height:44px;display:flex;align-items:center}nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:6px}nav .btn{min-height:46px;padding:0 22px}
+.say{position:relative;z-index:1;pointer-events:none;padding:clamp(8px,3vh,44px) var(--pad) 0;display:grid;gap:18px;justify-items:start;max-width:min(100%,46vw + var(--pad))}.say h1{max-width:7em}.say .big{max-width:19em;color:var(--soft)}
+.foot{position:absolute;z-index:1;left:var(--pad);right:var(--pad);bottom:clamp(22px,4vh,44px);display:flex;justify-content:space-between;align-items:flex-end;gap:20px;pointer-events:none}.foot>*{pointer-events:auto}
+.go{display:flex;gap:12px;flex-wrap:wrap}.right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.dots{display:flex;gap:2px;margin-right:-8px}.dots button{width:44px;height:44px;border:0;background:none;padding:8px;cursor:pointer;border-radius:50%}
+.dots i{display:block;width:28px;height:28px;border-radius:50%;box-shadow:inset 0 -4px 8px #0002,0 0 0 1px #0001}.dots [aria-pressed=true] i{box-shadow:inset 0 -4px 8px #0002,0 0 0 3px var(--bg),0 0 0 4.5px var(--ink)}
+@media(max-width:820px){nav .x{display:none}.say{max-width:100%}.say h1{max-width:9em}.say .big{font-size:17px;max-width:20em}.foot{flex-direction:column-reverse;align-items:stretch}.right{align-items:flex-start}.dots{margin:0 0 0 -8px}.go .btn{flex:1 1 150px}}
+</style>
+<header class="hero">
+<canvas id="stage" role="img" aria-label="Unseen, объёмная модель. Крути пальцем или стрелками" tabindex="0"></canvas>
+<nav><b>unseen</b><a class="x" href="#feel">Зачем</a><a class="x" href="#size">Размер</a><a class="x" href="#get">Как получить</a><a class="btn" href="#wait">Хочу такую</a></nav>
+<div class="say"><h1>Спокойствие лежит в&nbsp;ладони</h1><p class="big">Камень-питомец со&nbsp;стальным сердцем. Сто граммов и&nbsp;баланс настоящего мрамора. Ни&nbsp;экрана, ни&nbsp;батареи.</p></div>
+<div class="foot"><div class="go"><a class="btn" href="#wait">Хочу такую</a><a class="btn line" href="#size">Примерить к&nbsp;руке</a></div>
+<div class="right"><span class="note">Покрути её. На&nbsp;обороте знак</span><div class="dots" hidden></div></div></div>
+</header>
+
+<style>
+.feel h2{max-width:11em}.feel .three{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.6vw,24px);margin-top:clamp(36px,5vw,72px)}
+.feel .three div{background:var(--white);border-radius:var(--r);padding:clamp(26px,3vw,48px);display:grid;gap:14px;align-content:start}.feel .three p{color:var(--soft);max-width:22em}
+.feel .n{font-size:15px;color:var(--soft)}
+@media(max-width:820px){.feel .three{grid-template-columns:1fr}}
+</style>
+<section class="feel" id="feel"><h2>Три ощущения, ради которых она сделана</h2><div class="three">
+<div><span class="n">01</span><h3>Контроль</h3><p>Руке есть чем заняться. Крутишь, сжимаешь, перекатываешь, а&nbsp;голова остаётся свободной.</p></div>
+<div><span class="n">02</span><h3>Уют</h3><p>Гладкая со&nbsp;всех сторон, ни&nbsp;одного острого края. Быстро становится тёплой и&nbsp;своей.</p></div>
+<div><span class="n">03</span><h3>Покой</h3><p>В&nbsp;ней сто граммов. Сжал в&nbsp;кулаке, и&nbsp;внутри стало тише.</p></div>
+</div></section>
+
+<style>
+.name{background:var(--ink);color:var(--white)}.name .word{font-size:clamp(64px,13vw,220px);font-weight:500;letter-spacing:-.06em;line-height:.9}.name .big{color:#cfc8bd}.name .jp{display:block;margin-top:18px;font-size:clamp(18px,1.6vw,23px);color:#cfc8bd;letter-spacing:0}
+.name .txt{display:grid;gap:20px}
+</style>
+<section class="name"><div class="two"><div class="word">ансин<span class="jp">安心, по-японски «спокойствие на&nbsp;душе»</span></div><div class="txt"><p class="big">Так звучит её имя. А&nbsp;по-английски unseen значит «невидимая».</p><p class="big">Она не&nbsp;просит внимания и&nbsp;ничего не&nbsp;показывает. Она просто рядом, и&nbsp;с&nbsp;ней спокойнее.</p></div></div></section>
+
+<style>
+.true{display:grid;justify-items:center;position:relative;min-height:300px;align-content:center}.true canvas{display:block}
+#card{position:absolute;border:1.5px dashed var(--soft);border-radius:10px;display:none;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
+.cal{margin-top:26px;display:grid;gap:14px;justify-items:start}.cal p{max-width:26em}.cal details{width:min(100%,380px)}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+input[type=range]{width:100%;height:44px;accent-color:var(--ink)}
+</style>
+<section class="light" id="size"><div class="two"><div><h2>В&nbsp;настоящую величину</h2><div class="cal"><p class="big">Приложи палец к&nbsp;экрану: вот столько места она займёт в&nbsp;руке.</p><details id="cal"><summary>Подогнать под мой экран</summary><p class="note" style="margin:6px 0 4px">Приложи банковскую карту короткой стороной к&nbsp;пунктиру и&nbsp;двигай ползунок, пока ширина не&nbsp;совпадёт.</p><input id="ppm" type="range" min="2.6" max="8.5" step=".02" aria-label="Масштаб экрана"></details></div></div>
+<div class="true"><canvas id="real" role="img" aria-label="Unseen в настоящую величину"></canvas><div id="card"></div></div></div></section>
+
+<style>
+.views{display:flex;justify-content:center;align-items:flex-end;gap:clamp(22px,7vw,120px);margin-top:clamp(36px,5vw,70px)}.views canvas{display:block;width:100%}
+.dim{width:100%;display:flex;justify-content:center;border-top:1px solid var(--soft);position:relative;margin-top:16px;padding-top:9px;font-size:15px;white-space:nowrap}
+.dim:before,.dim:after{content:"";position:absolute;top:-5px;height:9px;border-left:1px solid var(--soft)}.dim:before{left:0}.dim:after{right:0}
+.nums{display:flex;flex-wrap:wrap;gap:20px clamp(36px,7vw,120px);margin-top:clamp(40px,6vw,84px)}.nums div{font-size:16px;color:var(--soft)}.nums b{display:block;font-weight:500;font-size:clamp(46px,6.4vw,104px);letter-spacing:-.06em;line-height:1;color:var(--ink)}
+@media(max-width:820px){.views{gap:20px}}
+</style>
+<section><h2>Три стороны</h2><div class="views">
+<figure style="flex:0 1 270px"><canvas data-v="front" role="img" aria-label="Вид спереди"></canvas><div class="dim"><span>50 мм</span></div></figure>
+<figure style="flex:0 1 97px"><canvas data-v="side" role="img" aria-label="Вид сбоку"></canvas><div class="dim"><span>18 мм</span></div></figure>
+<figure style="flex:0 1 270px"><canvas data-v="back" role="img" aria-label="Вид сзади, со знаком"></canvas><div class="dim"><span>50 мм</span></div></figure></div>
+<div class="nums"><div><b>100 г</b>чуть тяжелее мраморной</div><div><b>60 мм</b>в&nbsp;высоту, прячется в&nbsp;кулаке</div><div><b>50 мм</b>в&nbsp;ширину</div><div><b>18 мм</b>в&nbsp;толщину, не&nbsp;топорщит карман</div></div></section>
+
+<style>
+.pics{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.4vw,20px);margin-top:clamp(30px,4vw,56px)}
+.pics canvas{display:block;width:100%;aspect-ratio:1;border-radius:18px;background:radial-gradient(80% 70% at 50% 40%,#f1ede7,#d6d0c7)}figcaption{margin-top:10px;font-size:15px;color:var(--soft)}
+@media(max-width:820px){.pics{grid-template-columns:1fr 1fr}}
+</style>
+<section class="light gal"><h2>Со&nbsp;всех сторон</h2><div class="pics">
+<figure><canvas data-g="0" role="img" aria-label="Unseen лицом, вполоборота"></canvas><figcaption>лицом</figcaption></figure>
+<figure><canvas data-g="1" role="img" aria-label="Unseen с оборота, виден знак"></canvas><figcaption>знак на&nbsp;обороте</figcaption></figure>
+<figure><canvas data-g="2" role="img" aria-label="Unseen в профиль"></canvas><figcaption>в&nbsp;профиль</figcaption></figure>
+<figure><canvas data-g="3" role="img" aria-label="Отверстие Unseen крупно"></canvas><figcaption>отверстие</figcaption></figure></div></section>
+
+<style>
+.gap h2{max-width:9em}.mat{list-style:none;padding:0;font-size:clamp(20px,2.2vw,30px);line-height:1.3;letter-spacing:-.015em}.mat li{padding:17px 0;border-bottom:1px solid var(--line)}.mat li:first-child{border-top:1px solid var(--line)}
+.gap .big{margin-top:22px;color:var(--soft)}
+</style>
+<section class="gap"><div class="two"><div><h2>На&nbsp;вид безделушка. В&nbsp;руке вес</h2><p class="big">Снаружи простой гладкий пластик. Внутри стальное ядро той&nbsp;же формы. Его размер посчитан так, чтобы камень лежал в&nbsp;руке как выточенный из&nbsp;мрамора.</p></div>
+<ul class="mat"><li>Стальное сердце из&nbsp;нержавейки</li><li>Точка баланса там&nbsp;же, где у&nbsp;цельного камня</li><li>Отверстие будто промыто водой</li><li>Пластик от&nbsp;трёх миллиметров</li><li>Падение на&nbsp;асфальт переживёт</li><li>Царапины ей идут</li><li>Ломаться в&nbsp;ней нечему</li></ul></div></section>
+
+
+
+<style>
+.get>p{margin:20px 0 clamp(36px,5vw,70px);color:var(--soft)}.cards{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:clamp(14px,1.6vw,24px)}
+.card{border-radius:var(--r);background:var(--white);padding:clamp(24px,2.6vw,40px);display:flex;flex-direction:column;gap:14px}.card>p{color:var(--soft)}
+.price{font-weight:500;font-size:clamp(40px,4.2vw,64px);letter-spacing:-.05em;line-height:1}.card ul{list-style:none;padding:0;display:grid;gap:8px;margin-bottom:10px}.card li{padding-left:26px;position:relative}.card li::before{content:"";position:absolute;left:0;top:.5em;width:14px;height:7px;border:solid var(--cy);border-width:0 0 2px 2px;transform:rotate(-45deg)}.card .btn{margin-top:auto;align-self:start}
+.card.main{background:var(--ink);color:var(--white)}.card.main>p{color:#cfc8bd}.card.main li::before{border-color:#7fd4e2}.card.main .btn{background:var(--white);color:var(--ink)}.card.main .btn:hover{background:#fff}
+@media(max-width:1000px){.cards{grid-template-columns:1fr}}
+</style>
+<section class="get" id="get"><h2>Три способа получить</h2><p class="big">Выбирай, сколько хочешь сделать сам.</p><div class="cards">
+<article class="card main"><h3>Готовая</h3><div class="price">в&nbsp;коробке</div><p>Открыл, взял в&nbsp;руку. Больше ничего делать не&nbsp;нужно.</p><ul><li>Собрана и&nbsp;проверена</li><li>Один цвет: серый, как камень</li><li>Шнурок из&nbsp;светлой кожи, 40&nbsp;см, в&nbsp;комплекте</li><li>Цену назовём к&nbsp;предзаказу</li></ul><a class="btn" href="#wait" data-w="Готовая">Хочу готовую</a></article>
+<article class="card"><h3>Набор</h3><div class="price">собрать</div><p>Половинки корпуса и&nbsp;металл внутри. Защёлкиваешь сам, один раз.</p><ul><li>Все детали в&nbsp;одном пакете</li><li>Инструкция с&nbsp;картинками</li></ul><a class="btn line" href="#wait" data-w="Набор">Соберу сам</a></article>
+<article class="card"><h3>Файлы</h3><div class="price">$0</div><p>Есть принтер и&nbsp;руки? Она твоя.</p><ul><li>Модели корпуса и&nbsp;вставки</li><li>Список материалов</li></ul><a class="btn line" href="#wait" data-w="Файлы">Дайте файлы</a></article>
+</div></section>
+
+<style>
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,1fr);margin:clamp(34px,4vw,56px) 0 clamp(40px,5vw,72px)}
+.steps li{border-top:1px solid var(--line);padding-top:20px;position:relative;color:#6b645b;font-size:16px}
+.steps li:before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:var(--bg2);border:1px solid var(--soft)}
+.steps .past{border-color:var(--ink)}.steps .past:before{background:var(--ink);border-color:var(--ink)}
+.steps .now{color:var(--ink);font-weight:500}.steps .now:before{background:var(--ink);border:0;width:17px;height:17px;top:-9px}
+.wait .two{align-items:start}#f{display:grid;gap:18px}#f fieldset{border:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}#f legend{padding:0;margin-bottom:10px;font-weight:400}
+#f label{position:relative;display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:24px;background:#1d1b1814;cursor:pointer}#f label input{position:absolute;opacity:0;inset:0}#f label:has(:checked){background:var(--ink);color:var(--white)}#f label:has(:focus-visible){outline:3px solid var(--cy);outline-offset:3px}
+#who{min-height:64px;border-radius:32px;border:1px solid var(--soft);background:var(--white);padding:0 28px;font-size:19px;width:100%}#who::placeholder{color:#6b645b}#f .btn{min-height:64px;border-radius:32px;font-size:19px}#msg{min-height:3em}
+footer{padding:26px var(--pad) 44px;display:grid;gap:8px;font-size:15px;color:var(--soft);border-top:1px solid var(--line)}footer b{font-weight:500;font-size:21px;letter-spacing:-.03em;color:var(--ink)}footer p{max-width:62em}
+@media(max-width:820px){.steps{grid-template-columns:1fr}.steps li{border-top:0;border-left:1px solid var(--line);padding:0 0 22px 24px;line-height:1.2}.steps li:last-child{border-color:transparent;padding-bottom:0}.steps li:before{top:3px;left:-6px}.steps .now:before{top:0;left:-9px}.steps .past{border-color:var(--ink)}}
+</style>
+<section class="wait light" id="wait"><h2>Занять место в&nbsp;очереди</h2>
+<ol class="steps"><li class="past">Концепт</li><li class="past now" aria-current="step">Лист ожидания</li><li>Предзаказ</li><li>В&nbsp;производстве</li><li>В&nbsp;продаже</li></ol>
+<div class="two"><p class="big">Первая партия уйдёт тем, кто записался. Денег сейчас не&nbsp;берём: напишем, когда можно будет заказать.</p>
+<form id="f"><fieldset><legend>Что ждём?</legend><label><input type="radio" id="w0" name="w" value="Готовая" checked>Готовую</label><label><input type="radio" id="w1" name="w" value="Набор">Набор</label><label><input type="radio" id="w2" name="w" value="Файлы">Файлы</label></fieldset><input id="who" required autocomplete="off" aria-label="Почта, телефон или Telegram" placeholder="Почта, телефон или Telegram"><button class="btn">Записаться</button><p class="note" id="msg" role="status">Откроется готовое письмо, останется его отправить. Или напиши сам: hello@it-atelier.vision</p></form></div></section>
+<footer><b>unseen</b><p>Готового образца ещё нет: на&nbsp;странице визуализации. Цену и&nbsp;срок назовём к&nbsp;предзаказу, файлы откроем вместе с&nbsp;первым образцом.</p><p>Cyan Labs</p></footer>
+
+<script>
+{const $=s=>document.querySelector(s),all=(s,f)=>document.querySelectorAll(s).forEach(f);
+all('[data-w]',a=>a.addEventListener('click',()=>all('[name=w]',r=>r.checked=r.value==a.dataset.w)));
+$('#f').onsubmit=e=>{e.preventDefault();const w=$('[name=w]:checked').value;location.href=`mailto:${P.mail}?subject=${encodeURIComponent('Unseen: '+w)}&body=${encodeURIComponent(`Хочу: ${w}.\nСвязаться со мной: ${$('#who').value}`)}`;$('#msg').textContent=`Письмо готово, отправь его. Если не открылось, напиши на ${P.mail}`}}
+</script>
+<script type="module">
+import * as T from 'three';import{RoomEnvironment}from'three/addons/environments/RoomEnvironment.js';import{toCreasedNormals}from'three/addons/utils/BufferGeometryUtils.js';
+const P=window.P,$=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+try{
+/* --- камешек: контур снят с листа --- */
+const Y=P.mm.h/10,X=P.mm.w/10,Z=P.mm.t/20,hx=-1.011,hy=1.739;
+/* --- форма снята с заводской модели: обе половинки корпуса, см, лицом к +Z --- */
+const J=await(await fetch('unseen-mesh.json')).json(),raw=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0)).buffer;
+const q=new Int16Array(raw(J.pos)),pos=new Float32Array(q.length);for(let i=0;i<q.length;i++)pos[i]=q[i]/J.scale;
+const g0=new T.BufferGeometry();g0.setAttribute('position',new T.BufferAttribute(pos,3));g0.setIndex(new T.BufferAttribute(new Uint16Array(raw(J.idx)),1));
+/* острые кромки (знак, шов) остаются чёткими, гладкие поверхности гладкими */
+const geo=toCreasedNormals(g0,.5);
+/* --- гравировка --- */
+const E=6.4,mk=fn=>{const c=document.createElement('canvas');c.width=c.height=1536;const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,1536,1536);g.fillStyle=g.strokeStyle='#fff';g.setTransform(1536/E,0,0,1536/E,768,768);fn(g);const t=new T.CanvasTexture(c);t.anisotropy=8;return t};
+const front=mk(()=>{});
+const back=mk(()=>{});
+const mat=new T.MeshPhysicalMaterial({color:P.colors[P.start].c,roughness:.4,metalness:0,clearcoat:.35,clearcoatRoughness:.28});
+mat.onBeforeCompile=s=>{s.uniforms.tF={value:front};s.uniforms.tB={value:back};
+ s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vO;').replace('#include <begin_vertex>','#include <begin_vertex>\nvO=position;');
+ s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
+varying vec3 vO;uniform sampler2D tF,tB;
+float eng(vec3 p){return p.z>0.?texture2D(tF,p.xy/${E.toFixed(1)}+.5).r:texture2D(tB,vec2(-p.x,p.y)/${E.toFixed(1)}+.5).r;}
+float hgt(vec3 p){return -.028*eng(p);}`)
+ .replace('#include <color_fragment>',`#include <color_fragment>
+{diffuseColor.rgb*=1.-.66*eng(vO);
+float ax=length(vO.xy-vec2(${hx.toFixed(3)},${hy.toFixed(3)}));diffuseColor.rgb*=mix(.62,1.,smoothstep(.34,.72,ax+abs(vO.z)*.12));}`)
+ .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+{vec3 dx=dFdx(vO),dy=dFdy(vO);float h0=hgt(vO);vec2 dH=vec2(hgt(vO+dx)-h0,hgt(vO+dy)-h0);vec3 S=dFdx(-vViewPosition),Q=dFdy(-vViewPosition);vec3 r1=cross(Q,normal),r2=cross(normal,S);float D=dot(S,r1);vec3 g=sign(D)*(dH.x*r1+dH.y*r2);normal=normalize(abs(D)*normal-g*1.4);}`)};
+const stage=$('#stage'),R=new T.WebGLRenderer({canvas:stage,antialias:true,alpha:true,preserveDrawingBuffer:true});
+R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.86;
+const S=new T.Scene();S.environment=new T.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.6;
+const key=new T.DirectionalLight('#fff4e6',2.5);key.position.set(-6,7,6);S.add(key);const fill=new T.DirectionalLight('#dfe6f0',.35);fill.position.set(6,1,4);S.add(fill);
+const G=new T.Group(),mesh=new T.Mesh(geo,mat);G.add(mesh);S.add(G);
+const sc=document.createElement('canvas');sc.width=sc.height=256;{const g=sc.getContext('2d'),q=g.createRadialGradient(128,128,0,128,128,128);q.addColorStop(0,'rgba(50,40,30,.62)');q.addColorStop(.35,'rgba(50,40,30,.3)');q.addColorStop(1,'rgba(50,40,30,0)');g.fillStyle=q;g.fillRect(0,0,256,256)}
+const sh=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:new T.CanvasTexture(sc),transparent:true,depthWrite:false,toneMapped:false}));sh.rotation.x=-Math.PI/2;sh.position.y=-Y/2-.02;S.add(sh);
+const cam=new T.PerspectiveCamera(24,1,.1,100);let ry=-.42,rx=0,vy=0,goal=-.42,drag=null,W,H;
+function pose(){G.rotation.set(rx,ry,0);const c=Math.abs(Math.cos(ry)),s=Math.abs(Math.sin(ry));sh.scale.set(4.6*c+2.6*s,3+2.4*s,1)}
+function size(){W=stage.clientWidth;H=stage.clientHeight;const m=W<760;R.setPixelRatio(Math.min(2,devicePixelRatio));R.setSize(W,H,false);cam.aspect=W/H;cam.fov=24;
+ const d=m?Math.max(29,27*(.5/(W/H))):19;cam.position.set(0,1.2,d);cam.lookAt(0,0,0);const off=m?[0,-.15]:[.13,.01];cam.setViewOffset(W,H,-off[0]*W,off[1]*H,W,H);cam.updateProjectionMatrix();dirty=1}
+let dirty=1,seen=1;const paint=()=>{pose();R.render(S,cam);dirty=0};
+/* --- снимки сторон --- */
+function shot(cv,a,w,h,px){const o=new T.OrthographicCamera(-w/2,w/2,h/2,-h/2,.1,50);o.position.set(0,0,20);const pr=R.getPixelRatio();R.setPixelRatio(1);R.setSize(Math.round(w*px),Math.round(h*px),false);sh.visible=false;G.rotation.set(0,a,0);R.render(S,o);cv.width=Math.round(w*px);cv.height=Math.round(h*px);cv.getContext('2d').drawImage(stage,0,0);sh.visible=true;R.setPixelRatio(pr)}
+function shots(){document.querySelectorAll('canvas[data-v]').forEach(c=>{const v=c.dataset.v;shot(c,{front:0,side:Math.PI/2,back:Math.PI}[v],v=='side'?Z*2:X,Y,100)});shot($('#real'),0,X,Y,130);gallery();R.setSize(W,H,false);paint()}
+/* --- четыре вида с заводской модели, вместо фотографий --- */
+function gallery(){const c=new T.PerspectiveCamera(24,1,.1,100),pr=R.getPixelRatio(),N=720,V=[[-.5,.12,17,0],[Math.PI-.5,.12,17,0],[Math.PI/2-.3,.08,17,0],[-.35,.1,7.5,1]];
+ R.setPixelRatio(1);R.setSize(N,N,false);sh.scale.set(4.6,3,1);
+ document.querySelectorAll('canvas[data-g]').forEach(cv=>{const[a,b,d,hole]=V[+cv.dataset.g];G.rotation.set(b,a,0);
+  const t=hole?[hx*Math.cos(a),hy,-hx*Math.sin(a)]:[0,-.15,0];c.position.set(t[0],t[1]+.5,d);c.lookAt(t[0],t[1],t[2]);sh.visible=!hole;
+  R.render(S,c);cv.width=cv.height=N;cv.getContext('2d').drawImage(stage,0,0)});
+ sh.visible=true;R.setPixelRatio(pr)}
+size();shots();addEventListener('resize',()=>{size();paint()});
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{window.cur=+b.dataset.c;document.querySelectorAll('[data-c]').forEach(x=>x.setAttribute('aria-pressed',x==b));mat.color.set(P.colors[cur].c);shots()});
+stage.onpointerdown=e=>{drag=[e.clientX,e.clientY];vy=0;stage.setPointerCapture(e.pointerId)};
+stage.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];drag=[e.clientX,e.clientY];vy=dx*.0095;ry+=vy;rx=Math.max(-.5,Math.min(.5,rx+dy*.004));dirty=1};
+const near=()=>{const t=ry+vy*14;goal=Math.round((t+.42)/Math.PI)*Math.PI-.42};
+stage.onpointerup=stage.onpointercancel=()=>{if(drag){drag=null;near()}};
+stage.onkeydown=e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){goal+=k*Math.PI;e.preventDefault()}};
+new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(stage);
+/* тяжёлый камень: докручивается и ложится лицом или знаком */
+let last=0;const loop=t=>{const dt=Math.min(3,(t-last)/16.7);last=t;if(seen){if(!drag){if(calm){if(ry!=goal||rx){ry=goal;rx=0;dirty=1}}else{const f=goal-ry;if(Math.abs(f)+Math.abs(vy)+Math.abs(rx)>.0006){vy+=(f*.006-vy*.11)*dt;ry+=vy*dt;rx*=1-.05*dt;dirty=1}}}if(dirty)paint()}requestAnimationFrame(loop)};
+window.__go=(a,b=0)=>{ry=goal=a;vy=0;rx=b;paint()};if(!window.__still)requestAnimationFrame(loop);
+}catch(e){console.error(e);const i=new Image;i.src=P.picture;i.className='fall';i.alt=P.name;$('#stage')?.replaceWith(i);$('.dots').remove();document.querySelectorAll('.true,.views,.gal').forEach(x=>x.remove())}
+/* настоящая величина */
+{const k='zephyr-ppm',r=$('#real'),i=$('#ppm');let v=matchMedia('(pointer:coarse)').matches?6.1:4.3;try{v=+localStorage.getItem(k)||v}catch{}i.value=v;
+const set=()=>{const m=+i.value;r.style.width=P.mm.w*m+'px';r.style.height=P.mm.h*m+'px';$('#card').style.cssText+=`;width:${54*m}px;height:${Math.min(85.6,70)*m}px`;$('.true').style.minHeight=($('#cal').open?72:62)*m+'px'};
+i.oninput=()=>{set();try{localStorage.setItem(k,i.value)}catch{}};$('#cal').ontoggle=()=>{$('#card').style.display=$('#cal').open?'block':'none';set()};if(r)set()}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script></body></html>

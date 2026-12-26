@@ -1,0 +1,12 @@
+partdown 3
+assembly "Unseen" {
+  use back = part("shell_back.part")
+  use front = part("shell_front.part")
+  use core = part("core.part")
+  // The pebble stands upright on its lower edge, face toward -Y
+  frame stand = place(origin: [0, 0, 30.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint upright = fixed(stand, back.base, same_way: true)
+  joint seam = fixed(back.base, front.base, same_way: true)
+  joint core_seat = fixed(back.base, core.base, same_way: true)
+  check no_collisions(sweep: [])
+}
