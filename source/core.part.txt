@@ -8,8 +8,8 @@ part "Steel core" {
   use shell = part("shell_back.part")
   // why: the pebble's own shape, shrunk until the whole pebble weighs the 100 g the person set. No pockets or windows: the person wants no air inside
   // rough: the person may still send a drawing of the core, and that would decide its shape
-  // why: the person wants this gap left on purpose, and filled with a little silicone before the halves are snapped shut
-  param gap = 0.5 mm in 0.1..0.8 mm "Gap all round, filled with silicone"
+  // why: the person wants this gap left on purpose, with a 0.5 mm silicone pad on each face of the core; the rim of the gap stays open
+  param gap = 0.5 mm in 0.1..0.8 mm "Gap all round, silicone pads on the faces"
 
   let outline = [[-1.84 mm, 30.00 mm], [4.92 mm, 29.15 mm], [12.44 mm, 25.76 mm], [18.46 mm, 20.11 mm], [22.37 mm, 12.69 mm], [24.47 mm, 3.14 mm], [25.00 mm, -6.75 mm], [23.72 mm, -15.94 mm], [19.96 mm, -23.36 mm], [13.57 mm, -28.09 mm], [4.92 mm, -30.00 mm], [-4.85 mm, -30.00 mm], [-13.12 mm, -28.09 mm], [-19.14 mm, -23.71 mm], [-23.20 mm, -16.64 mm], [-25.00 mm, -6.75 mm], [-24.40 mm, 3.14 mm], [-22.14 mm, 12.33 mm], [-18.53 mm, 20.46 mm], [-14.47 mm, 25.76 mm], [-8.98 mm, 28.94 mm], [-1.84 mm, 30.00 mm]]
   let ring_at = [-10.11 mm, 17.28 mm]
